@@ -1,0 +1,22 @@
+name: Rename to index.html
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename HTML file to index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f "dorimu-waku-homupezi-motukuatupu.html" ]; then
+            git mv "dorimu-waku-homupezi-motukuatupu.html" "index.html"
+          fi
+          git add -A
+          git diff --cached --quiet || git commit -m "Rename mockup HTML to index.html"
+          git push
